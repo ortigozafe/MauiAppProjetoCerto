@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppProjetoCerto.ListagemHistorico"
+             Title="Histórico de Consultas">
+
+    <Grid RowDefinitions="Auto, *" Padding="10" RowSpacing="10">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="10" BackgroundColor="#EEEEEE" Padding="10">
+            <Label Text="Filtrar por Data:" FontAttributes="Bold"/>
+
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="De:" VerticalOptions="Center"/>
+                <DatePicker x:Name="dtp_inicio" Format="dd/MM/yyyy" />
+                <Label Text="Até:" VerticalOptions="Center"/>
+                <DatePicker x:Name="dtp_fim" Format="dd/MM/yyyy" />
+            </HorizontalStackLayout>
+
+            <Button Text="Aplicar Filtro" Clicked="Button_Filtrar_Clicked" />
+            <Button Text="Limpar Filtro (Ver Tudo)" Clicked="Button_Limpar_Clicked" BackgroundColor="Gray"/>
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="lista_historico" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="10" BorderColor="Gray">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Cidade}" FontAttributes="Bold" FontSize="18"/>
+                            <Label Text="{Binding DataConsulta, StringFormat='Data: {0:dd/MM/yyyy HH:mm}'}" TextColor="Gray"/>
+                            <Label Text="{Binding DescricaoClima}" />
+                            <Label Text="{Binding Temperatura, StringFormat='Temp: {0}°C'}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

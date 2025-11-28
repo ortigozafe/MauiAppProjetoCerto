@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppProjetoCerto.PaginaPrevisao"
+             Title="Previsão do Tempo">
+
+    <VerticalStackLayout Padding="20" Spacing="20" VerticalOptions="Center">
+
+        <Label Text="Consultar Clima" 
+               FontSize="24" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center" />
+
+        <Entry x:Name="txt_cidade" 
+               Placeholder="Digite a cidade (ex: São Paulo)" />
+
+        <Button Text="Buscar Previsão" 
+                Clicked="Button_Clicked_Previsao" />
+
+        <Frame BackgroundColor="#F0F0F0" CornerRadius="10" Padding="15">
+            <Label x:Name="lbl_res" 
+                   Text="Aguardando consulta..." 
+                   HorizontalOptions="Center"
+                   FontSize="16"/>
+        </Frame>
+
+        <Button Text="Ver Histórico e Filtros" 
+                BackgroundColor="Gray"
+                Clicked="Button_Historico_Clicked"
+                Margin="0,20,0,0"/>
+
+        <Button Text="Sair" 
+                BackgroundColor="Red"
+                TextColor="White"
+                Clicked="Button_Logout_Clicked" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

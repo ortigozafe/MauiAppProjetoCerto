@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppProjetoCerto.Login"
+             Title="Login">
+
+    <VerticalStackLayout 
+        VerticalOptions="Center"
+        Spacing="15"
+        Padding="20">
+
+        <Label Text="Acesso ao Sistema"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,0,0,20"/>
+
+        <VerticalStackLayout>
+            <Label Text="E-mail:" FontAttributes="Bold"/>
+            <Entry x:Name="txt_email" 
+                   Placeholder="exemplo@email.com"
+                   Keyboard="Email" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout>
+            <Label Text="Senha:" FontAttributes="Bold"/>
+            <Entry x:Name="txt_senha" 
+                   IsPassword="True"
+                   Placeholder="Digite sua senha" />
+        </VerticalStackLayout>
+
+        <Button Text="Entrar" 
+                Clicked="Button_Clicked" 
+                HorizontalOptions="Fill"
+                Margin="0,20,0,0" />
+
+        <Button Text="Criar nova conta"
+                BackgroundColor="Transparent"
+                TextColor="Gray"
+                Clicked="Button_Cadastrar_Clicked" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
